@@ -1,22 +1,20 @@
-// Friday 5 PM Hotfix — the sharpest one-line commit message.
-// Writes exactly one line — the git commit message for a Friday 5 PM production
-// hotfix — to /output/entry.txt, or to $MAKEFUN_OUTPUT_DIR/entry.txt when that
-// variable is set. Node 22, standard library only, deterministic: the same line
-// every run.
+// Friday 5 PM Hotfix — the one-line commit message for a production hotfix
+// pushed on a Friday evening. This program writes that single line to
+// entry.txt so it can be submitted as the bounty entry.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const LINE =
-  'hotfix: Friday 5pm deploy corrupted the cart totals, rolled back before dinner';
+const HOTFIX_MESSAGE =
+  "hotfix: Friday 5pm deploy corrupted the cart totals, rolled back before dinner";
 
-// Validation guard: the entry must be exactly one non-empty line. Fail loudly
-// instead of writing a bad entry.
-if (LINE.length === 0 || LINE.includes('\n')) {
-  console.error('error: entry must be one non-empty line');
+// Sanity check before writing: the entry has to be exactly one line and not
+// empty. If it is not, say so and stop instead of writing a broken entry.
+if (!HOTFIX_MESSAGE || HOTFIX_MESSAGE.includes("\n")) {
+  console.error("invalid entry: expected one non-empty line");
   process.exit(1);
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'entry.txt'), LINE + '\n', 'utf8');
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), HOTFIX_MESSAGE + "\n", "utf8");
