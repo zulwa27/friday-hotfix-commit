@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LINE =
-  'hotfix: Friday 5pm deploy broke checkout, reverted before the weekend';
+  'hotfix: Friday 5pm deploy corrupted the cart totals, rolled back before dinner';
 
 // Validation guard: the entry must be exactly one non-empty line. Fail loudly
 // instead of writing a bad entry.
